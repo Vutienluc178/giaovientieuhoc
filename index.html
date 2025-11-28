@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Trợ Lý Giáo Viên Tiểu Học — Thầy Vũ Tiến Lực NHC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* --- HỆ THỐNG MÀU SẮC TƯƠI SÁNG (PRIMARY SCHOOL THEME) --- */
+    :root {
+      --primary: #00a8ff;       /* Xanh da trời tươi */
+      --primary-dark: #0097e6;
+      --accent: #ff9f1a;        /* Cam năng động */
+      --bg: #fffbf0;            /* Nền kem ấm áp */
+      --card-bg: #ffffff;
+      --text-main: #2f3542;
+      --text-muted: #747d8c;
+      --border: #dfe4ea;
+      --radius: 16px;           /* Bo tròn nhiều hơn cho mềm mại */
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      
+      /* Màu nhóm chức năng */
+      --grp-teach: #dff9fb; --text-teach: #22a6b3; /* Dạy học (Cyan) */
+      --grp-play: #ffeaa7; --text-play: #fdcb6e;   /* Vui chơi/Worksheet (Yellow) */
+      --grp-care: #ffcccc; --text-care: #ff6b6b;   /* Khen thưởng/Chăm sóc (Pink) */
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Quicksand', sans-serif; /* Font tròn trịa, thân thiện */
+      background: var(--bg);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    .wrap { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+
+    /* --- HEADER --- */
+    header {
+      background: linear-gradient(135deg, var(--primary), #4cd137); /* Gradient Xanh - Lá cây */
+      padding: 24px;
+      border-radius: var(--radius);
+      color: white;
+      display: flex; gap: 20px; align-items: center;
+      box-shadow: 0 8px 25px rgba(0, 168, 255, 0.3);
+      margin-bottom: 24px;
+      position: relative; overflow: hidden;
+    }
+    /* Decorate header */
+    header::after {
+      content: '🎈'; position: absolute; right: 20px; top: 10px; font-size: 40px; opacity: 0.2;
+    }
+    
+    .logo-box {
+      width: 64px; height: 64px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 50%; /* Tròn */
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 20px; color: white;
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+    header h1 { margin: 0; font-size: 24px; font-weight: 700; }
+    header p { margin: 4px 0 0; opacity: 0.95; font-size: 15px; }
+
+    /* --- GRID --- */
+    .grid { display: grid; grid-template-columns: 1fr 480px; gap: 24px; }
+
+    /* --- CARD --- */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 2px solid white;
+    }
+
+    label {
+      display: block; font-weight: 700; margin: 16px 0 6px;
+      color: var(--text-main); font-size: 14px;
+    }
+    label:first-child { margin-top: 0; }
+
+    input[type=text], textarea, select {
+      width: 100%; border: 2px solid #f1f2f6;
+      padding: 12px; border-radius: 12px;
+      font-family: inherit; font-size: 15px;
+      transition: all 0.2s; background: #fff;
+    }
+    input[type=text]:focus, textarea:focus, select:focus {
+      outline: none; border-color: var(--primary);
+      background: #f7fbff;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    .helper { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+    /* --- TEMPLATES --- */
+    .group-title {
+      font-size: 13px; font-weight: 800; color: #a4b0be;
+      margin: 18px 0 8px; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .template-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tmpl {
+      padding: 8px 16px; border-radius: 24px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      border: 2px solid transparent; transition: all 0.2s;
+    }
+    .tmpl:hover { transform: scale(1.05); }
+
+    /* Template Colors */
+    .tmpl.teach { background: var(--grp-teach); color: #0fb9b1; }
+    .tmpl.play { background: var(--grp-play); color: #fa8231; }
+    .tmpl.care { background: var(--grp-care); color: #eb3b5a; }
+
+    /* --- BUTTONS --- */
+    .btn-row { display: flex; gap: 12px; margin-top: 24px; }
+    .btn {
+      flex: 1; padding: 14px; border: none; border-radius: 12px;
+      font-weight: 700; cursor: pointer; font-size: 15px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: white; box-shadow: 0 4px 0 #0097e6; }
+    .btn-primary:active { transform: translateY(4px); box-shadow: none; }
+    
+    .btn-ghost { background: white; color: var(--text-muted); border: 2px solid #f1f2f6; }
+    .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* --- CHECKBOX --- */
+    .checkbox-group {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      background: #f7f1e3; padding: 15px; border-radius: 12px;
+    }
+    .cb-item { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; font-weight: 600; }
+    .cb-item input { accent-color: var(--accent); width: 18px; height: 18px; }
+
+    /* --- PREVIEW --- */
+    .preview-box {
+      background: #2f3542; color: #dfe4ea;
+      font-family: 'Consolas', monospace; padding: 16px;
+      border-radius: 12px; height: 500px; overflow-y: auto;
+      font-size: 14px; line-height: 1.6; white-space: pre-wrap;
+    }
+    .trigger-badge {
+      display: inline-block; background: #2ed573; color: white;
+      padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;
+      margin-bottom: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    footer { text-align: center; margin-top: 40px; color: var(--text-muted); font-size: 14px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <header>
+      <div class="logo-box">NHC</div>
+      <div>
+        <h1>Trợ Lý Sư Phạm Tiểu Học (V1.0)</h1>
+        <p>Công cụ tạo học liệu vui nhộn & sáng tạo cho học sinh lớp 1-5. Tác giả: <strong>Thầy Vũ Tiến Lực NHC</strong>.</p>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        
+        <label style="margin-top:0">1. CHỌN MẪU NHANH (TEMPLATES)</label>
+        
+        <div class="group-title">📚 DẠY HỌC & KIẾN THỨC</div>
+        <div class="template-list">
+          <div class="tmpl teach" onclick="applyTemplate('worksheet_math')">📝 Phiếu bài tập Toán</div>
+          <div class="tmpl teach" onclick="applyTemplate('writing_practice')">✍️ Luyện chữ đẹp</div>
+          <div class="tmpl teach" onclick="applyTemplate('flashcard')">🔤 Thẻ học từ vựng (Flashcard)</div>
+          <div class="tmpl teach" onclick="applyTemplate('story')">📖 Kể chuyện tranh (Comic)</div>
+        </div>
+
+        <div class="group-title">🎨 HOẠT ĐỘNG & TRÒ CHƠI</div>
+        <div class="template-list">
+          <div class="tmpl play" onclick="applyTemplate('coloring')">🖍️ Tranh tô màu</div>
+          <div class="tmpl play" onclick="applyTemplate('maze')">🌀 Mê cung (Maze)</div>
+          <div class="tmpl play" onclick="applyTemplate('connect_dots')">✏️ Nối điểm/Nối hình</div>
+        </div>
+
+        <div class="group-title">🌟 KHEN THƯỞNG & QUẢN LÝ</div>
+        <div class="template-list">
+          <div class="tmpl care" onclick="applyTemplate('certificate')">🏆 Giấy khen / Chứng nhận</div>
+          <div class="tmpl care" onclick="applyTemplate('sticker')">😊 Nhãn dán / Sticker</div>
+          <div class="tmpl care" onclick="applyTemplate('rules_kids')">📜 Nội quy Lớp (Icon vui)</div>
+        </div>
+
+        <hr style="border: 0; border-top: 2px dashed #eee; margin: 24px 0;">
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div>
+            <label>2. Vai trò (Role)</label>
+            <input type="text" id="role" value="Giáo viên Tiểu học yêu trẻ (Lớp 1)" />
+          </div>
+          <div>
+            <label>3. Đối tượng (Audience)</label>
+            <input type="text" id="audience" value="Học sinh lớp 1 (6-7 tuổi)" />
+          </div>
+        </div>
+
+        <label>4. Phương pháp Tiểu học (Pedagogy)</label>
+        <select id="pedagogy">
+          <option value="play">Học thông qua Chơi (Learning by Playing)</option>
+          <option value="scaffolding">Giàn giáo (Đi từ dễ đến khó)</option>
+          <option value="storytelling">Kể chuyện (Storytelling)</option>
+          <option value="cpa">C-P-A (Cụ thể - Hình ảnh - Trừu tượng)</option>
+          <option value="praise">Kỷ luật tích cực & Khích lệ</option>
+        </select>
+        <div class="helper">💡 Mẹo: Chọn "Học thông qua Chơi" để bài học thú vị hơn.</div>
+
+        <label>5. Nội dung / Chủ đề (Content)</label>
+        <textarea id="content" placeholder="Ví dụ: Phép cộng trong phạm vi 10, Bài thơ về Mẹ, Từ vựng tiếng Anh chủ đề Animals..."></textarea>
+        
+        <label>6. Mục tiêu (Purpose)</label>
+        <input type="text" id="purpose" value="Giúp học sinh hứng thú, dễ hiểu và ghi nhớ bài học" />
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div>
+             <label>7. Phong cách (Visual Style)</label>
+             <select id="style">
+               <optgroup label="Vẽ tay & Màu sắc">
+                 <option value="Chì màu sáp (Crayon Style)">Chì màu sáp (Crayon)</option>
+                 <option value="Màu nước (Watercolor)">Màu nước nhẹ nhàng</option>
+                 <option value="Hoạt hình 3D (Pixar/Disney)">Hoạt hình 3D Cute</option>
+                 <option value="Doodle (Nét vẽ nguệch ngoạc)">Doodle ngộ nghĩnh</option>
+               </optgroup>
+               <optgroup label="Học liệu">
+                 <option value="Đen trắng (Tô màu)">Line art (Để HS tô màu)</option>
+                 <option value="Sạch sẽ, rõ ràng (Clean)">Sạch sẽ, chữ to</option>
+               </optgroup>
+             </select>
+          </div>
+          <div>
+            <label>8. Đầu ra (Output)</label>
+            <select id="output">
+              <optgroup label="Tài liệu in ấn (Worksheet)">
+                <option value="Image A4 Portrait">Phiếu bài tập A4 (Dọc)</option>
+                <option value="Image A4 Landscape">Giấy khen/Tranh A4 (Ngang)</option>
+              </optgroup>
+              <optgroup label="Trình chiếu & Thẻ">
+                 <option value="Image 16:9">Slide bài giảng (Ngang)</option>
+                 <option value="Flashcard Set">Bộ Thẻ Flashcard</option>
+                 <option value="Sticker Sheet">Bộ Sticker/Nhãn dán</option>
+              </optgroup>
+              <option value="Text Description">Chỉ tạo nội dung (Text)</option>
+            </select>
+          </div>
+        </div>
+
+        <label>9. Tùy chọn đặc biệt (Kid-Friendly)</label>
+        <div class="checkbox-group">
+          <label class="cb-item"><input type="checkbox" id="chkCute" checked> <span>Hình ảnh Cute/Ngộ nghĩnh</span></label>
+          <label class="cb-item"><input type="checkbox" id="chkColor" checked> <span>Màu sắc tươi sáng (Rainbow)</span></label>
+          <label class="cb-item"><input type="checkbox" id="chkSimple" checked> <span>Ngôn ngữ đơn giản, dễ hiểu</span></label>
+          <label class="cb-item"><input type="checkbox" id="chkSafe" checked> <span>Nội dung an toàn, nhân văn</span></label>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="genBtn">🎈 TẠO PROMPT VUI</button>
+          <button class="btn btn-ghost" id="resetBtn">🔄 LÀM MỚI</button>
+        </div>
+
+      </section>
+
+      <aside>
+        <div class="card" style="position:sticky; top: 20px;">
+          <label>KẾT QUẢ (COPY VÀO GEMINI)</label>
+          
+          <div id="triggerStatusBox" style="min-height: 28px;"></div>
+          
+          <textarea id="preview" class="preview-box" readonly></textarea>
+          
+          <div class="btn-row">
+            <button class="btn btn-primary" id="copyBtn" style="background: #2ed573;">📋 Copy Prompt</button>
+            <button class="btn btn-ghost" id="downloadBtn">⬇️ Tải file .txt</button>
+          </div>
+          
+          <div style="margin-top: 20px; text-align:center; font-size: 13px; color: #aaa;">
+            Thầy Vũ Tiến Lực NHC - Vì một lớp học hạnh phúc ❤️
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      © 2025 Thầy Vũ Tiến Lực NHC. Trợ lý sáng tạo nội dung Tiểu học.
+    </footer>
+  </div>
+
+  <script>
+    const authorSignature = "Tác giả: Thầy Vũ Tiến Lực NHC";
+    
+    // --- TEMPLATES DÀNH CHO TIỂU HỌC ---
+    const templates = {
+      worksheet_math: {
+        role: "Giáo viên Tiểu học sáng tạo", method: "cpa", audience: "Học sinh Lớp 1-2",
+        purpose: "Tạo phiếu bài tập Toán vừa học vừa chơi", style: "Đen trắng (Tô màu)", output: "Image A4 Portrait",
+        content: "Chủ đề: Phép cộng trong phạm vi 10.\n- Bài 1: Nối phép tính với kết quả (Minh họa bằng quả táo/cam).\n- Bài 2: Tô màu vào các ô có kết quả bằng 5.\n- Bài 3: Giải toán có lời văn đơn giản.",
+        visuals: {cute: true, color: false, simple: true, safe: true} // Color false để in đen trắng
+      },
+      writing_practice: {
+        role: "Giáo viên Tiếng Việt Tiểu học", method: "scaffolding", audience: "Học sinh Lớp 1",
+        purpose: "Tạo phiếu luyện viết chữ đẹp", style: "Sạch sẽ, rõ ràng (Clean)", output: "Image A4 Portrait",
+        content: "Luyện viết chữ cái: A, Ă, Â.\n- Dòng 1: Chữ mẫu (nét đứt).\n- Dòng 2: Từ ứng dụng (Con Cá, Cái Ca).",
+        visuals: {cute: true, color: true, simple: true, safe: true}
+      },
+      flashcard: {
+        role: "Giáo viên Tiếng Anh/Việt", method: "play", audience: "Học sinh Tiểu học",
+        purpose: "Bộ thẻ học từ vựng trực quan", style: "Hoạt hình 3D (Pixar/Disney)", output: "Flashcard Set",
+        content: "Chủ đề: Các con vật nuôi trong nhà (Dog, Cat, Fish, Bird).\n- Mặt trước: Hình ảnh con vật to, dễ thương.\n- Mặt sau: Tên tiếng Anh và Tiếng Việt.",
+        visuals: {cute: true, color: true, simple: true, safe: true}
+      },
+      story: {
+        role: "Người kể chuyện thiếu nhi", method: "storytelling", audience: "Học sinh Lớp 3-5",
+        purpose: "Minh họa truyện ngắn giáo dục đạo đức", style: "Màu nước (Watercolor)", output: "Image 16:9",
+        content: "Câu chuyện: Rùa và Thỏ.\n- Cảnh 1: Thỏ chê Rùa chậm chạp.\n- Cảnh 2: Thỏ ngủ quên dưới gốc cây.\n- Cảnh 3: Rùa về đích và chiến thắng.",
+        visuals: {cute: true, color: true, simple: true, safe: true}
+      },
+      coloring: {
+        role: "Họa sĩ minh họa thiếu nhi", method: "play", audience: "Học sinh Mầm non/Tiểu học",
+        purpose: "Tranh tô màu giải trí và rèn sự khéo léo", style: "Đen trắng (Tô màu)", output: "Image A4 Portrait",
+        content: "Tranh tô màu chủ đề: Bảo vệ môi trường.\n- Hình ảnh: Các bạn nhỏ đang trồng cây, tưới hoa, bỏ rác đúng nơi quy định.\n- Nét vẽ: To, rõ ràng, dễ tô.",
+        visuals: {cute: true, color: false, simple: true, safe: true}
+      },
+      maze: {
+        role: "Nhà thiết kế trò chơi giáo dục", method: "play", audience: "Học sinh Tiểu học",
+        purpose: "Trò chơi phát triển tư duy", style: "Hoạt hình 3D (Pixar/Disney)", output: "Image A4 Portrait",
+        content: "Trò chơi Mê cung (Maze):\n- Nhiệm vụ: Giúp chú Thỏ tìm đường về nhà ăn Cà rốt.\n- Mức độ: Dễ (Easy).",
+        visuals: {cute: true, color: true, simple: true, safe: true}
+      },
+      certificate: {
+        role: "Giáo viên chủ nhiệm yêu trẻ", method: "praise", audience: "Học sinh Tiểu học",
+        purpose: "Khen thưởng, khích lệ học sinh", style: "Hoạt hình 3D (Pixar/Disney)", output: "Image A4 Landscape",
+        content: "GIẤY KHEN / PHIẾU BÉ NGOAN\n- Tuyên dương: [Tên Học Sinh]\n- Danh hiệu: Dũng sĩ diệt chữ xấu / Nghệ sĩ nhí / Vua tính nhẩm.\n- Hình ảnh: Cúp vàng, ngôi sao cười, pháo giấy.",
+        visuals: {cute: true, color: true, simple: true, safe: true}
+      },
+      sticker: {
+        role: "Nhà thiết kế Sticker", method: "praise", audience: "Học sinh",
+        purpose: "Tạo sticker dán vở chấm điểm", style: "Doodle (Nét vẽ nguệch ngoạc)", output: "Sticker Sheet",
+        content: "Bộ Sticker chấm điểm:\n1. 'Tuyệt vời!' (Hình mặt cười)\n2. 'Cố lên nhé!' (Hình nấm đấm)\n3. 'Tiến bộ lắm!' (Hình ngôi sao)\n4. 'Chữ đẹp quá!' (Hình bút chì)",
+        visuals: {cute: true, color: true, simple: true, safe: true}
+      },
+      rules_kids: {
+        role: "GVCN Lớp 1", method: "praise", audience: "Học sinh Lớp 1",
+        purpose: "Nội quy lớp học bằng hình ảnh", style: "Hoạt hình 3D (Pixar/Disney)", output: "Image A4 Portrait",
+        content: "NỘI QUY LỚP 1A\n1. Đi học đúng giờ (Hình đồng hồ cười)\n2. Giơ tay phát biểu (Hình bạn nhỏ giơ tay)\n3. Đoàn kết (Hình nắm tay nhau)",
+        visuals: {cute: true, color: true, simple: true, safe: true}
+      }
+    };
+
+    // --- LOGIC XỬ LÝ ---
+    const el = (id) => document.getElementById(id);
+    const inputs = {
+      role: el('role'), audience: el('audience'), purpose: el('purpose'), content: el('content'),
+      style: el('style'), output: el('output'), pedagogy: el('pedagogy'),
+      preview: el('preview'), triggerStatusBox: el('triggerStatusBox'),
+      chkCute: el('chkCute'), chkColor: el('chkColor'), chkSimple: el('chkSimple'), chkSafe: el('chkSafe')
+    };
+
+    function applyTemplate(key) {
+      const t = templates[key];
+      if (!t) return;
+      inputs.role.value = t.role;
+      inputs.audience.value = t.audience;
+      inputs.purpose.value = t.purpose;
+      inputs.content.value = t.content;
+      inputs.pedagogy.value = t.method;
+
+      setSelectByText(inputs.style, t.style.split(' (')[0]);
+      setSelectByText(inputs.output, t.output);
+
+      inputs.chkCute.checked = t.visuals.cute;
+      inputs.chkColor.checked = t.visuals.color;
+      inputs.chkSimple.checked = t.visuals.simple;
+      inputs.chkSafe.checked = t.visuals.safe;
+
+      inputs.content.focus();
+      generatePrompt();
+    }
+
+    function setSelectByText(selectEl, textPart) {
+      for (let i = 0; i < selectEl.options.length; i++) {
+        if (selectEl.options[i].value.includes(textPart)) {
+            selectEl.selectedIndex = i; break;
+        }
+      }
+    }
+
+    function generatePrompt() {
+      const { role, audience, purpose, content, style, output, pedagogy } = inputs;
+      const chk = {
+        cute: inputs.chkCute.checked, color: inputs.chkColor.checked,
+        simple: inputs.chkSimple.checked, safe: inputs.chkSafe.checked
+      };
+
+      // Xử lý Lệnh tạo ảnh (Trigger) dành cho Tiểu học
+      let trigger = "";
+      const outVal = output.value;
+      
+      if (outVal.includes("Image A4 Portrait")) trigger = "**[YÊU CẦU TẠO ẢNH]** Hãy vẽ một phiếu bài tập/tranh minh họa khổ A4 dọc thật dễ thương...";
+      else if (outVal.includes("Image A4 Landscape")) trigger = "**[YÊU CẦU TẠO ẢNH]** Hãy vẽ một giấy khen/tranh minh họa khổ A4 ngang rực rỡ...";
+      else if (outVal.includes("Image 16:9")) trigger = "**[YÊU CẦU TẠO ẢNH]** Hãy vẽ một hình ảnh slide bài giảng (16:9) sinh động, bắt mắt...";
+      else if (outVal.includes("Flashcard")) trigger = "**[YÊU CẦU TẠO ẢNH]** Hãy vẽ thiết kế cho bộ thẻ Flashcard (Mặt trước/Mặt sau) với hình minh họa chủ đạo...";
+      else if (outVal.includes("Sticker")) trigger = "**[YÊU CẦU TẠO ẢNH]** Hãy vẽ một bộ sticker/nhãn dán nhiều biểu cảm ngộ nghĩnh...";
+
+      // Badge trạng thái
+      if (trigger) inputs.triggerStatusBox.innerHTML = `<span class="trigger-badge">🎨 CHẾ ĐỘ VẼ TRANH CHO BÉ</span>`;
+      else inputs.triggerStatusBox.innerHTML = `<span style="font-size:12px; color:#aaa">📝 Chế độ văn bản (Soạn giáo án/Nội dung)</span>`;
+
+      // Nội dung Prompt
+      let p = [];
+      if (trigger) { p.push(trigger); p.push(""); }
+      p.push(authorSignature);
+      p.push("--- BỐI CẢNH GIÁO DỤC TIỂU HỌC ---");
+      p.push(`**VAI TRÒ:** ${role.value}`);
+      p.push(`**ĐỐI TƯỢNG HỌC SINH:** ${audience.value} (Cần sự trực quan, sinh động)`);
+      p.push(`**MỤC TIÊU:** ${purpose.value}`);
+      
+      // Phương pháp
+      p.push("");
+      p.push("--- PHƯƠNG PHÁP SƯ PHẠM ÁP DỤNG ---");
+      const ped = pedagogy.value;
+      if (ped === 'play') p.push("🎮 **HỌC THÔNG QUA CHƠI (Play-based Learning):** Biến nội dung bài học thành trò chơi, thử thách thú vị, mê cung hoặc tô màu.");
+      else if (ped === 'scaffolding') p.push("🧱 **GIÀN GIÁO (Scaffolding):** Chia nhỏ kiến thức, đi từ hình ảnh cụ thể -> khái niệm trừu tượng. Có mẫu/gợi ý sẵn.");
+      else if (ped === 'storytelling') p.push("📖 **KỂ CHUYỆN (Storytelling):** Dẫn dắt bài học bằng một câu chuyện ngắn có nhân vật (Thỏ, Rùa, Gấu...) và bài học đạo đức.");
+      else if (ped === 'cpa') p.push("🧮 **C-P-A (Concrete-Pictorial-Abstract):** Sử dụng hình ảnh vật thật (táo, cam, kẹo) để minh họa cho con số.");
+      else if (ped === 'praise') p.push("🌟 **KHÍCH LỆ (Positive Reinforcement):** Sử dụng ngôn ngữ khen ngợi, động viên, hình ảnh huy hiệu, cúp vàng.");
+
+      p.push("");
+      p.push("**NỘI DUNG / CHỦ ĐỀ CẦN THỂ HIỆN:**");
+      p.push(content.value.trim() ? content.value : "[Chưa có nội dung]");
+      
+      p.push("");
+      p.push("--- YÊU CẦU THIẾT KẾ (KID-FRIENDLY VISUALS) ---");
+      p.push(`**PHONG CÁCH VẼ:** ${style.value}`);
+      
+      p.push("**CÁC RÀNG BUỘC QUAN TRỌNG:**");
+      if (chk.cute) p.push("- HÌNH ẢNH: Phải cực kỳ dễ thương (Cute/Kawaii), nhân vật có mắt to tròn, biểu cảm vui vẻ, thân thiện.");
+      if (chk.color) p.push("- MÀU SẮC: Sử dụng bảng màu tươi sáng (Pastel hoặc Rainbow), rực rỡ để thu hút sự chú ý của trẻ.");
+      else p.push("- MÀU SẮC: Đen trắng (Black & White Line Art) nét to, rõ ràng để học sinh có thể tự tô màu.");
+      
+      if (chk.simple) p.push("- TEXT: Sử dụng font chữ to, tròn trịa (như Comic Sans hoặc Quicksand), câu ngắn gọn, dễ đọc.");
+      if (chk.safe) p.push("- AN TOÀN: Nội dung tuyệt đối an toàn, nhân văn, không bạo lực, không hình ảnh đáng sợ.");
+      
+      p.push("- BỐ CỤC: Thoáng đãng, hình ảnh chiếm ưu thế so với chữ viết.");
+
+      inputs.preview.value = p.join("\n");
+    }
+
+    // --- EVENT LISTENERS ---
+    document.getElementById('genBtn').addEventListener('click', generatePrompt);
+    document.getElementById('resetBtn').addEventListener('click', () => { inputs.content.value = ''; applyTemplate('worksheet_math'); });
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      inputs.preview.select();
+      navigator.clipboard.writeText(inputs.preview.value).then(() => {
+         const btn = document.getElementById('copyBtn');
+         const oldText = btn.innerText; btn.innerText = "Đã Copy! 🎉";
+         setTimeout(() => btn.innerText = oldText, 2000);
+      });
+    });
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      const blob = new Blob([inputs.preview.value], {type: "text/plain;charset=utf-8"});
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+      a.download = `TieuHoc_Prompt_${new Date().toISOString().slice(0,10)}.txt`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    });
+
+    // Auto trigger
+    [inputs.style, inputs.output, inputs.pedagogy, inputs.chkCute, inputs.chkColor].forEach(el => el.addEventListener('change', generatePrompt));
+
+    // Init
+    applyTemplate('worksheet_math');
+
+  </script>
+</body>
+</html>
